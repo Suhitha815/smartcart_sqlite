@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Address</title>
+
+<style>
+    * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    position: fixed;      /* changed */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 20px 80px;  
+    /* top padding = header space
+       bottom padding = footer space */
+}
+
+/* ===== FORM CARD ===== */
+.form-container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 420px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+        color: #555;
+    }
+
+    input[type="text"],
+    textarea {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background-color: #007bff;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    /* ===== FOOTER ===== */
+footer {
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 14px;
+    position: fixed;      /* changed */
+    bottom: 0;
+    width: 100%;
+}
+
+    @media (max-width: 480px) {
+        .form-container {
+            padding: 20px;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    🛒 SmartCart
+</header>
+
+<div class="main-content">
+    <div class="form-container">
+        <h2>Edit Address</h2>
+
+        <form method="POST">
+            <label>Full Name:</label>
+            <input type="text" name="fullname" value="{{ address.fullname }}" required>
+
+            <label>Mobile:</label>
+            <input type="text" name="mobile" value="{{ address.mobile }}" required>
+
+            <label>Address:</label>
+            <textarea name="address" required>{{ address.address }}</textarea>
+
+            <label>City:</label>
+            <input type="text" name="city" value="{{ address.city }}" required>
+
+            <label>Pincode:</label>
+            <input type="text" name="pincode" value="{{ address.pincode }}" required>
+
+            <button type="submit">Update Address</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    © 2026 SmartCart built by Suhitha. All rights reserved.
+</footer>
+
+</body>
+</html>

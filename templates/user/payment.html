@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body 
+        {
+             margin: 0;
+              min-height: 100vh;
+               display: flex;
+                flex-direction: column;
+                overflow-x: hidden;
+             }
+        .main-content
+         {
+             flex: 1;
+              padding: 20px ;
+              overflow-y: auto;
+             }
+        .address-container
+         {
+             max-width: 1100px;
+             }
+        .address-grid
+         {
+             display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+               gap: 20px;
+             }
+        .address-card
+         {
+             border: 1px solid #ccc;
+              padding: 20px;
+               border-radius: 8px;
+                background: #f9f9f9;
+                 position: relative;
+                 }
+        .address-card input[type="radio"]
+         {
+             position: absolute;
+              top: 15px;
+               right: 15px;
+                transform: scale(1.3);
+             }
+        .address-actions
+         {
+             margin-top: 15px;
+              display: flex;
+               gap: 10px;
+             }
+        .primary-btn,
+         .danger-btn,
+          .secondary-btn
+           {
+             padding: 8px 16px;
+              border: none;
+               border-radius: 5px;
+                cursor: pointer;
+                 color: white;
+                 }
+        .primary-btn
+         {
+             background: #007bff;
+             }
+        .danger-btn
+         {
+             background: #dc3545;
+             }
+        .secondary-btn
+         {
+             background: #007bff;
+              margin-top: 15px;
+             }
+        .add-address-btn
+         {
+             display: inline-block;
+              margin-top: 15px;
+               padding: 8px 16px;
+                background: #28a745;
+                 color: white;
+                  text-decoration: none;
+                   border-radius: 5px;
+                 }
+        #payment-section
+         {
+             margin-top: 30px;
+             }
+        footer
+         {
+             margin-top: auto;
+             }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛒 SmartCart</h2>
+</header>
+
+<div class="main-content">
+    <h2>Complete Your Payment</h2>
+    <p><strong>Total Amount: ₹{{ amount }}</strong></p>
+
+    <div class="address-container">
+        <h3>Select Delivery Address</h3>
+
+        {% if addresses %}
+        <form method="POST" action="/user/select-address" id="address-form">
+            <div class="address-grid">
+                {% for addr in addresses %}
+                <div class="address-card">
+                    <input type="radio"
+                           name="address_id"
+                           value="{{ addr.id }}"
+                           {% if session.get('selected_address_id')|int == addr.id %}checked{% endif %}
+                           required>
+                    <strong>{{ addr.fullname }}</strong><br>
+                    {{ addr.address }}<br>
+                    {{ addr.city }}<br>
+                    {{ addr.pincode }}<br>
+                    Mobile: {{ addr.mobile }}
+
+                    <div class="address-actions">
+                        <button type="button" class="primary-btn" onclick="window.location.href='/user/edit-address/{{ addr.id }}'">
+                            Edit
+                        </button>
+                    <!-- DELETE BUTTON USING JS (NO FORM INSIDE FORM) -->
+                <button type="button"
+                        class="danger-btn"
+                        onclick="deleteAddress({{ addr.id }})">
+                    Delete
+                </button>
+
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="secondary-btn">Save Selected Address</button>
+        </form>
+
+        <a href="/user/add-address-page" class="add-address-btn">➕ Add New Address</a>
+        {% else %}
+        <p>No saved addresses found.</p>
+        <a href="/user/add-address-page" class="add-address-btn">➕ Add New Address</a>
+        {% endif %}
+
+        <div id="payment-section">
+            <button id="rzp-button" class="secondary-btn">Pay Now</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "{{ key_id }}",
+    "amount": "{{ amount * 100 }}",
+    "currency": "INR",
+    "name": "SmartCart",
+    "description": "Order Payment",
+    "order_id": "{{ order_id }}",
+    "handler": function (response){
+        // Build a small form and POST to server for verification
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = "/verify-payment";
+
+        var fields = {
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_signature: response.razorpay_signature
+        };
+
+        for (var name in fields) {
+            var input = document.createElement("input");
+            input.type = "hidden";
+            input.name = name;
+            input.value = fields[name];
+            form.appendChild(input);
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+    },
+    "prefill": {
+        // optionally prefill user info
+    }
+};
+
+var rzp = new Razorpay(options);
+document.getElementById('rzp-button').onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+</script>
+<!-- ✅ ADD DELETE SCRIPT HERE -->
+<script>
+function deleteAddress(addressId) {
+    if(confirm("Are you sure you want to delete this address?")) {
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = "/user/delete-address/" + addressId;
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+</script>
+
+<footer>
+    &copy; 2026 SmartCart built by Suhitha. All rights reserved.
+</footer>
+
+</body>
+</html>

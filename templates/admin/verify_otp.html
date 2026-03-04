@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f4f6f9;
+        }
+
+        /* Sticky Header */
+        header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Main Content */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0d6efd;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0b5ed7;
+        }
+
+        .flash {
+            color: red;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        /* Sticky Footer */
+        footer {
+            background-color: #0d6efd;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        @media(max-width: 400px) {
+            .card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛒 SmartCart - OTP Verification</h2>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Verify OTP</h2>
+
+        {% for c,m in get_flashed_messages(with_categories=true) %}
+            <div class="flash">{{ m }}</div>
+        {% endfor %}
+
+        <form method="POST">
+            <input type="text" name="otp" placeholder="Enter OTP" required>
+
+             <!-- ✅ ADDED PASSWORD FIELD (REQUIRED FOR YOUR ROUTE) -->
+            <input type="password" name="password" placeholder="Confirm Your Password" required>
+            
+            <button type="submit">Verify</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 SmartCart. All rights reserved.
+</footer>
+
+</body>
+</html>
